@@ -1,0 +1,55 @@
+#home-icon
+{
+    font-size: 34px;
+    font-style: normal;
+    color: #FFFFFF;
+    font-family: "Inter";
+}
+
+#bg-light {
+    --bs-bg-opacity: 1;
+    background-color: #6a83e6 ;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: #74aff8;
+
+}
+
+.intro {
+    font-size: large;
+    font-weight :bolder;
+}
+
+.btn{
+    --bs-btn-padding-x: 8rem; 
+    --bs-btn-padding-y: 1rem; 
+    --bs-btn-font-size: 30px;
+    background-color: #dee7f2;
+    color: #2F3A4A;
+
+}
+
+.buttons input[type="number"]{
+    width: 50px;
+    background-color: #FFFFFF;
+    border:#D6DEE8 ;
+    color: #000000;
+    font-size: 16px;
+}
+.buttons p {
+    margin-bottom: 0.5rem;
+}
+.link-row {
+    display: flex;         
+    gap: 10px;             
+    flex-wrap: nowrap;     
+}
+
+.link-row a {
+    flex: 1;               
+    text-align: center;    
+    display: block;        
+    padding: 10px;         
+}

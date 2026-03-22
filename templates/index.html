@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title%}
+Home
+{%endblock%}
+
+{%block main%}
+<div class="intro">Welcome to my CS50x project, it is a calculator.
+    <br>
+Please choose the type of equation you want to solve</div>
+<div class="link-row">
+<a href="/linear" class="btn btn-primary">Linear</a>
+<a href="/quadratic" class="btn btn-primary">Quadratic</a>
+<a href="/cubic" class="btn btn-primary">Cubic</a>
+</div>
+{%endblock%}

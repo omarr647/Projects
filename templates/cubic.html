@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title%}
+Cubic equation
+{%endblock%}
+
+
+{%block main%}
+<h2>A Cubic equation takes the form of Ax³ + Bx² + Cx + D = 0 </h2>
+
+<h3>Please enter the values</h3>
+<form method="POST">
+    <div class="buttons">
+    <input type="number" name="a" autocomplete="off" placeholder="A">x³ +
+    <input type="number" name="b" autocomplete="off" placeholder="B">x² + 
+    <input type="number" name="c" autocomplete="off" placeholder="C">x +
+    <input type="number" name="d" autocomplete="off" placeholder="D"> = 0
+    <p>the solution to cubic equations is very complex you can read more about it 
+        <a href="https://math.vanderbilt.edu/schectex/courses/cubic/">Here</a></p>
+    <p>would you like to see a graph ?
+            <input type="checkbox"  name="choice_graph" value="yes">
+        </p>
+        round to <input type="number" name="dp" autocomplete="off" placeholder="0" min="0" value="0"> decimal places
+    </div>
+        
+    <button type="submit">Submit</button>
+</form>
+
+{%endblock%}

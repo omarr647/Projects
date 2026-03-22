@@ -1,0 +1,24 @@
+# Equation calculator
+#### Video Demo:  (https://youtu.be/ckiuS3oQWpc)
+## Description:
+This project is a continuation to my previous CS50P project of a quadratic equation calculator except now its more complex as it is a full website using flask , python ,html , css and some javascript with added features.
+
+## intro to the files:
+to begin with lets give a detailed breakdown of the folders used : in the main directory there is the app.py which hosts the main code for flask and the front end and helpers.py which actually has the bulk of the backend calculations . and then there is ./static which contains the icon for the website and styles.css for some color designs. finally there is the ./templates folder containing the layout.html file which is used for displaying the page and the link to the homepage in the navbar and the 3 equation pages (linear,quadratic and cubic), the answers.html page which displays the answers as well as the steps and graph based on user input , i`ve also implemented an apology.html page if the user misinputs something or an error occurs using the apology() function from one of CS50's own problem sets
+
+## how everything works : 
+### Inputting the equation
+when the site is loaded the index page presents the user with 3 choices on which type of equation to solve ; linear , quadratic or cubic . upon clicking on an equation its corresponding page loads . then the user is presented with the format of the equation below which they input the values of the coefficients and constants and how much decimal places they wants them to be rounded to and 2 choices,whether or not to display the steps of the equation and whether or not to display the graph. after which in the backend the numerical values get inputted into a list to be passed into a validator() function which returns the int values of the numbers if they are valid and otherwise return None and return an apology that the values are invalid. then the choices for the graphs and the steps are inputted and the choice for the steps alongside the values of the coefficients,constants and number of decimal places is passed to the corresponding solver function (the special flag will be explained later) where the function in the helpers.py file calculates the answer or answer depending on the equation and adds the steps into a list -- the cubic and quadratic solvers both support imaginary solutions as well - . after which the function returns a dictionary of the answers and steps
+
+### Displaying the answers
+once the dictionary is returned the render_template() function is called with the answer dictionary,choices for both the graph and steps and the equation(the create equation function is explained later) are passed as parameters and the page is displayed with the answer rounded to whatever decimal places the user chose and the steps and a Desmos implementation of the graph using javascript
+
+## AI and libraries used 
+for this project i have used chatGPT in the use of the MathJax JavaScript library to help me display the quadratic formula and the graph using Desmos JavaScript library , as for the libraries ive used both math and cmath for the square root function of real and imaginary numbers and i used a rounder library for its round_object function to help with rounding imaginary function (i was too lazy to implement a rounding function for imaginary numebrs myself)
+
+## Things to note 
+### The special flag
+this flag purely exists for one reason, while testing i realised that for example in a quadratic equation if b or c were zero the equation would still work as intended but if a was zero id get a zero division error and the same thing with the cubic equation . which led me to realizing that a quadratic equation where a is zero is just a linear equation and a cubic equation in that way is just a quadratic so this special flag just exists to add a step in the steps list informing the user of that when the answer is displayed.
+
+### The create_equation function and format_ functions
+creat_equation was created at the end to form the equation from the variables given based on the type of equation and using an fstring. While logic wise it did work out exactly how i wanted it to be but there was a problem. for context the Desmos embed shows both the graph and the equation on the sidebar, if the equation is all positive terms it shows nicely but if it has negative or zero terms the equation would look ugly , for example an equation like 4x-20 would display as 4x+-20 and while correct it didnt look good so i created a formatter function for each of the equation types to properly format each equation

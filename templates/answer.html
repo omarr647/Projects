@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title%}
+Answer
+{%endblock%}
+
+{%block main%}
+<h2>the answer is {{answers["answer"]}}</h2>
+
+<ol>
+    {%for step in answers["steps"]%}
+    <li>{{step}}</li>
+    {%endfor%}
+</ol>
+
+
+{% if choice_graph=="yes" %}
+<div id="graph" style="width:600px;height:400px;">
+
+</div>
+
+<script>
+
+var elt = document.getElementById("graph");
+
+var calculator = Desmos.GraphingCalculator(elt);
+
+calculator.setExpression({
+    id: "eq1",
+    latex: "{{ equation }}"
+});
+
+</script>
+{%endif%}
+
+
+{%endblock%}
